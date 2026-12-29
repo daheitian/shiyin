@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>开源许可与第三方组件 · 见室听写</title>
+<style>
+  :root{--bg:#f7f4ee;--surface:#fffefc;--ink:#1c1a17;--ink2:#6c665d;--ink3:#a39c90;--line:#e6e0d6;--accent:#b27d4f;--soft:#f2e8db;--ok:#3b6d3f}
+  @media (prefers-color-scheme: dark){:root{--bg:#181614;--surface:#211f1c;--ink:#f1ede5;--ink2:#b6ae9f;--ink3:#8b8579;--line:#35312b;--accent:#c99464;--soft:#2a2620;--ok:#8fc397}}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.85 -apple-system,"SF Pro Text","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
+  main{max-width:780px;margin:0 auto;padding:44px 22px 90px}
+  .eyebrow{font-size:11px;letter-spacing:.22em;color:var(--ink3);text-transform:uppercase}
+  h1{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;font-size:28px;font-weight:500;letter-spacing:.02em;margin:10px 0 6px}
+  .sub{color:var(--ink2);font-size:13px;margin:0 0 34px}
+  h2{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;font-size:18px;font-weight:500;letter-spacing:.02em;margin:38px 0 12px;padding-top:22px;border-top:1px solid var(--line)}
+  p{margin:10px 0}
+  .muted{color:var(--ink2)}
+  .small{font-size:12.5px;color:var(--ink3)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+  .card.hl{border-color:var(--accent);background:var(--soft)}
+  .card h3{font-size:14.5px;font-weight:600;margin:0 0 8px}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
+  a:hover{border-bottom-color:var(--accent)}
+  code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;background:var(--soft);padding:1px 5px;border-radius:4px}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+  th,td{text-align:left;vertical-align:top;padding:10px 10px 10px 0;border-bottom:1px solid var(--line)}
+  th{font-weight:600;font-size:12px;letter-spacing:.04em;color:var(--ink2);white-space:nowrap}
+  td:last-child,th:last-child{padding-right:0}
+  .tag{display:inline-block;font-size:11px;line-height:1.5;padding:1px 8px;border:1px solid var(--line);border-radius:999px;color:var(--ink2);white-space:nowrap}
+  .tag.gpl{border-color:var(--accent);color:var(--accent)}
+  nav.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;font-size:12.5px}
+  nav.top .brand{letter-spacing:.18em;font-size:11px;color:var(--ink3)}
+  footer{margin-top:54px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3);display:flex;gap:16px;flex-wrap:wrap}
+  footer a{color:var(--ink2);border:none}
+  ul{margin:8px 0;padding-left:20px}
+  li{margin:5px 0}
+  @media (max-width:640px){main{padding:28px 16px 70px}h1{font-size:23px}table{font-size:12.5px}}
+</style>
+</head>
+<body>
+<main>
+  <nav class="top">
+    <span class="brand">SEES · 见室听写</span>
+    <a data-sc href="./">← 返回应用</a>
+  </nav>
+
+  <div class="eyebrow">Licenses &amp; Notices</div>
+  <h1>开源许可与第三方组件</h1>
+  <p class="sub">更新日期：2026 年 12 月 29 日 · 适用于「见室听写」网页应用及其分发的页面代码与静态资源</p>
+
+  <p>「见室听写」在浏览器中本地完成语音转写与文稿整理，部分能力建立在开源组件之上。下面列出随应用分发到你的浏览器的第三方组件、各自许可证与源码获取方式。各组件的版权归其作者所有，按各自许可证「原样」提供，不含任何明示或默示担保。</p>
+
+  <div class="card hl">
+    <h3><span class="tag gpl">GPL-3.0</span>&nbsp; TinyASR 及其模型的源码获取方式</h3>
+    <p>本应用分发 <strong>TinyASR</strong> 的 WebAssembly 运行时（<code>tinyasr-relaxed.wasm</code>）与配套语言模型（中 / 英 / 日等 <code>*.tzf</code> 模型包、VAD 模型）。TinyASR 以 <strong>GNU General Public License v3.0 or later</strong> 发布。</p>
+    <ul>
+      <li><strong>对应源码</strong>：<a href="https://github.com/dkaraush/tinyasr" target="_blank" rel="noopener">github.com/dkaraush/tinyasr</a>（含全部源码、构建脚本与说明；可用 <code>git clone https://github.com/dkaraush/tinyasr</code> 或下载 ZIP 获取）。</li>
+      <li><strong>使用的构建</strong>：本应用分发的 <code>tinyasr-relaxed.wasm</code> 为上游发布页 <a href="https://dkaraush.github.io/tinyasr/" target="_blank" rel="noopener">dkaraush.github.io/tinyasr</a> 的原始构建（881,201 字节，未作修改）；语言模型与 VAD 模型同样来自上游发布。本应用仅通过 Worker 调用其公开接口，未改动其源码。</li>
+      <li><strong>许可证全文</strong>：随应用分发，见 <a data-sc href="./assets/licenses/GPL-3.0.txt" target="_blank" rel="noopener">assets/licenses/GPL-3.0.txt</a>，亦可查阅 <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">gnu.org/licenses/gpl-3.0</a>。</li>
+      <li><strong>本应用自身代码</strong>：页面 HTML / CSS / JavaScript 以可读形式随页面一并发送到你的浏览器，可直接查看；如需单独的源码副本或有任何许可相关疑问，请通过<a data-sc href="./terms.html#contact">你获取本应用的渠道</a>联系作者。</li>
+    </ul>
+    <p class="small" style="margin-bottom:0">说明：TinyASR 以 GPL-3.0 发布，你可以依据该许可证自由使用、研究、修改与再分发其源码；本应用按 GPL-3.0 的要求随分发保留上述版权与许可声明并提供源码获取方式。</p>
+  </div>
+
+  <h2>第三方组件清单</h2>
+  <table>
+    <thead><tr><th>组件</th><th>用途</th><th>许可证</th><th>源码 / 项目</th></tr></thead>
+    <tbody>
+      <tr><td>TinyASR</td><td>本地语音识别引擎（WASM 运行时、语言模型、VAD 模型）</td><td><span class="tag gpl">GPL-3.0-or-later</span></td><td><a href="https://github.com/dkaraush/tinyasr" target="_blank" rel="noopener">dkaraush/tinyasr</a></td></tr>
+      <tr><td>Silero VAD</td><td>语音活动检测模型</td><td><span class="tag">MIT</span></td><td><a href="https://github.com/snakers4/silero-vad" target="_blank" rel="noopener">snakers4/silero-vad</a></td></tr>
+      <tr><td>pyannote segmentation 3.0</td><td>对谈模式的说话人分割</td><td><span class="tag">MIT</span></td><td><a href="https://huggingface.co/pyannote/segmentation-3.0" target="_blank" rel="noopener">pyannote/segmentation-3.0</a></td></tr>
+      <tr><td>3D-Speaker CAM++</td><td>对谈模式的声纹提取与说话人聚类</td><td><span class="tag">Apache-2.0</span></td><td><a href="https://github.com/modelscope/3D-Speaker" target="_blank" rel="noopener">modelscope/3D-Speaker</a></td></tr>
+      <tr><td>ONNX Runtime Web</td><td>在浏览器本地运行分割与声纹模型</td><td><span class="tag">MIT</span></td><td><a href="https://github.com/microsoft/onnxruntime" target="_blank" rel="noopener">microsoft/onnxruntime</a></td></tr>
+      <tr><td>RNNoise（Xiph）</td><td>自动降噪算法</td><td><span class="tag">BSD-3-Clause</span></td><td><a href="https://github.com/xiph/rnnoise" target="_blank" rel="noopener">xiph/rnnoise</a></td></tr>
+      <tr><td>@jitsi/rnnoise-wasm</td><td>RNNoise 的 WebAssembly 封装</td><td><span class="tag">Apache-2.0</span></td><td><a href="https://github.com/jitsi/rnnoise-wasm" target="_blank" rel="noopener">jitsi/rnnoise-wasm</a></td></tr>
+      <tr><td>Typo.js 及 en_US 词典</td><td>英文拼写检查（本地离线）</td><td><span class="tag">BSD-3-Clause</span></td><td><a href="https://github.com/cfinke/Typo.js" target="_blank" rel="noopener">cfinke/Typo.js</a></td></tr>
+      <tr><td>webxtract</td><td>网页正文提取（文章剪藏）</td><td><span class="tag">MIT</span></td><td><a href="https://webxtract.taekim.dev/" target="_blank" rel="noopener">webxtract.taekim.dev</a> · 许可全文见 <code>assets/proof/webxtract.LICENSE.txt</code></td></tr>
+      <tr><td>LXGW Neo ZhiSong（霞鹜新致宋）</td><td>成册 PDF 的中文排版字体</td><td><span class="tag">SIL OFL 1.1</span></td><td><a href="https://github.com/lxgw/LxgwNeoZhiSong" target="_blank" rel="noopener">lxgw/LxgwNeoZhiSong</a></td></tr>
+    </tbody>
+  </table>
+
+  <h2>声明</h2>
+  <p class="muted">上述组件均按其各自许可证分发，不附带任何明示或默示的担保，包括但不限于适销性、特定用途适用性与非侵权担保。各组件的版权声明与许可证全文以其源码仓库为准。若你发现本页遗漏了应列出的组件或声明有误，请通过下方渠道告知，我们会尽快更正。</p>
+
+  <footer>
+    <a data-sc href="./">首页</a>
+    <a data-sc href="./privacy.html">隐私政策</a>
+    <a data-sc href="./terms.html">用户协议</a>
+    <a data-sc href="./licenses.html">开源许可</a>
+    <span>© 2026 见室听写</span>
+  </footer>
+</main>
+<script>
+(function () {
+  var sc = new URLSearchParams(location.search).get("sharecode") || "";
+  if (!sc) return;
+  document.querySelectorAll("a[data-sc]").forEach(function (a) {
+    var u = a.getAttribute("href"), h = u.indexOf("#"), base = h >= 0 ? u.slice(0, h) : u, hash = h >= 0 ? u.slice(h) : "";
+    a.setAttribute("href", base + (base.indexOf("?") >= 0 ? "&" : "?") + "sharecode=" + encodeURIComponent(sc) + hash);
+  });
+})();
+</script>
+</body>
+</html>
